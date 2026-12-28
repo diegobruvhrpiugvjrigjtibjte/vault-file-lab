@@ -24,6 +24,8 @@ vengono caricati: si leggono, si modificano e si salvano sul tuo dispositivo.
 - **Metadati**: autore, fotocamera, date e luogo; li rimuove da JPEG, PNG, GIF, WebP, WAV, AVI, MP3, FLAC, MP4, MOV, M4A, 3GP, DOCX, XLSX, PPTX e OpenDocument. Il file pulito viene riesaminato
 - **Hash**: SHA-256, SHA-384, SHA-512, SHA-3, BLAKE2, BLAKE3 e altri, 15 in tutto, sul file o su una selezione; incolla un hash o un file `SHA256SUMS` per controllarlo
 - **File nascosti**: trova file dentro altri file, anche dopo la fine, e li estrae
+- **Antivirus**: confronta il file, e quelli che contiene, con oltre 3 milioni di impronte di [ClamAV](https://www.clamav.net/) e oltre 4.000 regole YARA, usando [YARA-X](https://github.com/VirusTotal/yara-x) nel browser. Ogni regola che corrisponde mostra autore, fonte e licenza
+- **Pixel**: cerca testo e file nascosti nei bit più bassi di un'immagine
 - **Confronto**: due file fianco a fianco, alle stesse posizioni o seguendo i byte che si sono spostati
 - **Conversioni**: Base64, esadecimale, URL, UTF-16, GZIP, zlib, XOR (con la ricerca delle chiavi da un byte), ordine di bit e byte
 - **Vault**: cifra e apre i file `.vault` di [Vault Semplice](https://vaultsemplice.com), con una password o una chiave post-quantum
@@ -35,7 +37,10 @@ vengono caricati: si leggono, si modificano e si salvano sul tuo dispositivo.
 
 ## Limiti
 
-- Non è un antivirus. "Niente di insolito" non vuol dire che un file è sicuro
+- L'antivirus è un secondo parere e non sostituisce quello del computer. Non è ClamAV al completo: mancano gli schemi che cercano dentro il codice. "Nessuna corrispondenza" non vuol dire che un file è sicuro
+- Gli archivi 7z, RAR e cifrati non vengono aperti; le macro di Office vengono trovate ma non decompresse
+- Le firme sono vecchie quanto l'ultimo aggiornamento del sito: la pagina Antivirus mostra la data
+- I messaggi nascosti nei pixel si trovano solo se non sono cifrati o sparsi con una password
 - Un'entropia alta è compatibile con la cifratura, ma una compressione molto efficace ha lo stesso aspetto: è un indizio, non una prova
 - 512 MB per ogni file; il limite vero è la memoria del dispositivo
 - Le firme digitali vengono trovate ma non verificate
@@ -62,6 +67,13 @@ npm run dev     # anteprima locale con wrangler (scaricato da npx)
 Va bene anche un server statico qualsiasi, per esempio `python -m http.server --directory public`.
 
 La struttura delle cartelle e l'elenco delle librerie sono nel [README inglese](README.md#structure).
+
+## Firme dell'antivirus
+
+I file in `public/av` non sono nostri e mantengono le loro licenze: le impronte di ClamAV sono GPL versione 2, le regole
+YARA, raccolte da [YARA Forge](https://yarahq.github.io/), hanno la licenza di ogni autore. L'elenco completo è in
+[LICENSES.txt](public/av/LICENSES.txt). I file `.bin` sono compressi e ogni byte è cambiato con un valore fisso (XOR 0xA5),
+solo perché l'antivirus di chi visita il sito non scambi un elenco di firme per un virus. Si rifanno con `tools/lab-av.py`.
 
 ## Documenti
 

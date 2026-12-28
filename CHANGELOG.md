@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-12-28
+
+- Antivirus that works in the browser: over 3 million ClamAV fingerprints (files and parts of Windows programs) and over 4,000 YARA rules, run by YARA-X. It also opens archives, Office documents, compressed PDF parts and email attachments, and shows author, source and licence of every rule that matches.
+- Pixels: looks for messages hidden in the lowest bits of a picture, and shows one bit at a time.
+- Warning when the metadata of a file name different towns.
+- Antivirus results in the PDF and JSON reports.
+- `tools/lab-av.py` builds the signature files from the official sources.
+
 ## 1.0.0 — 2026-12-28
 
 First version.

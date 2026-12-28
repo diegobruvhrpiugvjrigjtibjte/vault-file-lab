@@ -24,6 +24,8 @@ uploaded: they are read, changed and saved on your device.
 - **Metadata**: author, camera, dates and place; removal from JPEG, PNG, GIF, WebP, WAV, AVI, MP3, FLAC, MP4, MOV, M4A, 3GP, DOCX, XLSX, PPTX and OpenDocument. The clean file is examined again
 - **Hashes**: SHA-256, SHA-384, SHA-512, SHA-3, BLAKE2, BLAKE3 and others, 15 in all, on the file or on a selection; paste a hash or a `SHA256SUMS` file to check it
 - **Hidden files**: finds files inside other files, even after the end, and extracts them
+- **Antivirus**: compares the file, and those inside it, with over 3 million [ClamAV](https://www.clamav.net/) fingerprints and over 4,000 YARA rules, using [YARA-X](https://github.com/VirusTotal/yara-x) in the browser. Every rule that matches comes with its author, source and licence
+- **Pixels**: looks for text and files hidden in the lowest bits of a picture
 - **Comparison**: two files side by side, at the same positions or following the bytes that moved
 - **Conversions**: Base64, hexadecimal, URL, UTF-16, GZIP, zlib, XOR (with a search for one-byte keys), bits and byte order
 - **Vault**: encrypts and opens the `.vault` files of [Vault Semplice](https://vaultsemplice.com), with a password or a post-quantum key
@@ -35,7 +37,10 @@ uploaded: they are read, changed and saved on your device.
 
 ## Limits
 
-- It is not an antivirus. "Nothing unusual" does not mean that a file is safe
+- The antivirus is a second opinion, not a replacement for the one on your computer. It is not the whole of ClamAV: the patterns that look inside the code are missing. "No match" does not mean that a file is safe
+- 7z, RAR and encrypted archives are not opened; Office macros are found but not decompressed
+- The signatures are as old as the last update of the site: the Antivirus page shows the date
+- Messages hidden in pixels are found only if they are not encrypted or scattered with a password
 - High entropy is compatible with encryption, but very good compression looks the same: it is a clue, not proof
 - 512 MB for each file; the real limit is the memory of the device
 - Digital signatures are found but not verified
@@ -72,17 +77,27 @@ public/
   lib/clean.js           Removal of the metadata
   lib/analyze.js         Entropy, strings, search, comparison, conversions
   lib/buffer.js          Edits with undo and redo, without copying the file
+  lib/pixels.js          Messages hidden in the pixels
+  av/                    Antivirus: engine, signatures, sources and licences
   worker.js              Runs the engine in a separate process for each file
   vendor/                Libraries, with their licences
 tests/                   Node tests, with generated samples
 scripts/check.mjs        Static checks
+tools/lab-av.py          Builds the signature files in public/av
 wrangler.jsonc           Cloudflare Worker with static assets
 ```
 
 Libraries, all served from this site: [hash-wasm](https://github.com/Daninet/hash-wasm) (MIT),
 [pdf-lib](https://github.com/cantoo-scribe/pdf-lib) in the Cantoo version (MIT), the engine of
 [Vault Semplice](https://github.com/diegobruvhrpiugvjrigjtibjte/vault-semplice) with
-[noble](https://github.com/paulmillr/noble-post-quantum) (MIT), and icons from Font Awesome Free (CC BY 4.0).
+[noble](https://github.com/paulmillr/noble-post-quantum) (MIT), [YARA-X](https://github.com/VirusTotal/yara-x) (BSD 3-Clause), and icons from Font Awesome Free (CC BY 4.0).
+
+## Antivirus signatures
+
+The files in `public/av` are not ours and keep their own licences: the ClamAV fingerprints are GPL version 2, and the YARA
+rules, collected by [YARA Forge](https://yarahq.github.io/), have the licence of each author. The full list is in
+[LICENSES.txt](public/av/LICENSES.txt). The `.bin` files are compressed and every byte is changed with a fixed value (XOR
+0xA5), only so that the antivirus of a visitor does not mistake a list of signatures for a virus.
 
 ## Documents
 
