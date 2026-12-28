@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-en-doctitle="Laboratory – Vault File Lab" data-it-doctitle="Laboratorio – Vault File Lab">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratory – Vault File Lab</title>
+<meta name="description" content="Examine files in your browser: bytes, structure, entropy, metadata, hashes, comparison, report.">
+<link rel="canonical" href="https://file-lab.vaultsemplice.com/app/">
+<meta property="og:title" content="Laboratory – Vault File Lab">
+<meta property="og:description" content="Examine files in your browser: bytes, structure, entropy, metadata, hashes, comparison, report.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://file-lab.vaultsemplice.com/app/">
+<meta property="og:image" content="https://file-lab.vaultsemplice.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<script>!function(d){var p={};try{p=JSON.parse(localStorage.getItem('vs-site-prefs')||'{}')}catch(e){}var t=p.theme||'light';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var l=p.lang||'en';d.dataset.lang=l;d.lang=l}(document.documentElement)</script>
+<link rel="stylesheet" href="/vs-kit.css?v=1">
+<link rel="stylesheet" href="/lab.css?v=1">
+<link rel="stylesheet" href="/app/app.css?v=1">
+</head>
+<body class="app">
+<header class="vs-top"><div class="vs-top__in">
+  <a class="vs-brand" href="/"><img class="vs-brand__mark" src="/logo.svg" alt="" width="36" height="36"><span>Vault File Lab</span></a>
+  <nav class="vs-nav" aria-label="Vault File Lab"><a href="/app/" aria-current="page"><span class="en">Laboratory</span><span class="it">Laboratorio</span></a><a href="/#tools"><span class="en">Tools</span><span class="it">Strumenti</span></a><a href="/guide/"><span class="en">Guide</span><span class="it">Guida</span></a><a href="/privacy/"><span class="en">Privacy</span><span class="it">Privacy</span></a></nav>
+  <div class="vs-top__actions">
+    <label class="vs-pref"><select data-vs-theme></select></label>
+    <label class="vs-pref"><select data-vs-lang><option value="en">English</option><option value="it">Italiano</option></select></label>
+    <button class="vs-menu-btn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<main class="lab">
+  <h1 class="sr">Vault File Lab</h1>
+  <section class="start" id="start"><div class="vs-wrap">
+    <label class="drop" for="file"><i data-ic="file-arrow-up"></i><b><span class="en">Drop any file here</span><span class="it">Trascina qui qualsiasi file</span></b><span><span class="en">or click to choose. More than one is fine, folders too.</span><span class="it">oppure clicca per sceglierlo. Vanno bene anche più file, o una cartella.</span></span><small><i data-ic="laptop"></i><span class="en">It stays on your device</span><span class="it">Resta sul tuo dispositivo</span></small></label>
+    <div class="start__s"><p><span class="en"><b>Nothing at hand?</b> The sample is a photo with the wrong extension, a place in its data and something hidden at the end.</span><span class="it"><b>Non hai un file sottomano?</b> L’esempio è una foto con l’estensione sbagliata, un luogo nei suoi dati e qualcosa nascosto alla fine.</span></p><button type="button" class="btn" data-do="sample"><i data-ic="flask"></i><span><span class="en">Open the sample</span><span class="it">Apri l’esempio</span></span></button></div>
+    <p class="start__foot"><span class="en">Nothing is saved here: when you close the page the files disappear. <a href="/privacy/">Privacy</a>, <a href="/guide/">guide</a>.</span><span class="it">Qui non viene salvato niente: quando chiudi la pagina i file spariscono. <a href="/privacy/">Privacy</a>, <a href="/guide/">guida</a>.</span></p>
+  </div></section>
+  <section class="work" id="work" hidden><div class="tabs" id="tabs" role="tablist" data-en-aria-label="Open files" data-it-aria-label="File aperti"></div><nav class="rail" id="rail" data-en-aria-label="Instruments" data-it-aria-label="Strumenti"></nav><div class="main" id="main"></div><div class="status" id="status"></div></section>
+  <input type="file" id="file" class="sr" multiple tabindex="-1" data-en-aria-label="Files to examine" data-it-aria-label="File da esaminare">
+</main>
+<div class="over-d"><i data-ic="file-arrow-up"></i><b><span class="en">Drop to examine</span><span class="it">Lascia per esaminare</span></b></div><div id="menu" class="menu" role="menu" hidden></div><div id="tip" class="tip" hidden></div><div id="toast" class="toast" role="status" hidden></div>
+<dialog id="dlg" aria-labelledby="dlg-t"><form id="dlg-f"><header><h2 id="dlg-t"></h2><button type="button" class="ib" id="dlg-x" data-en-aria-label="Close" data-it-aria-label="Chiudi"><i data-ic="xmark"></i></button></header><div class="dlg__b" id="dlg-b"></div><footer><button type="submit" class="btn btn--primary" id="dlg-go"></button><button type="submit" class="btn" id="dlg-2"></button></footer></form></dialog>
+<script src="/icons.js?v=1"></script>
+<script src="/vs-kit.js?v=1"></script>
+<script type="module" src="/app/app.js?v=1"></script>
+</body>
+</html>
