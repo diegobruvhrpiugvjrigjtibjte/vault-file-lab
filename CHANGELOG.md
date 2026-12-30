@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-30
+
+- Encryption updated to the engine of Vault Semplice 4.4.1: stricter checks on altered `.vault` files. Files made with earlier versions still open.
+- The reports now show the right version number.
+
 ## 1.1.0 — 2026-12-28
 
 - Antivirus that works in the browser: over 3 million ClamAV fingerprints (files and parts of Windows programs) and over 4,000 YARA rules, run by YARA-X. It also opens archives, Office documents, compressed PDF parts and email attachments, and shows author, source and licence of every rule that matches.

@@ -15,6 +15,7 @@
     { id: 'qr', name: 'QR Art Studio', url: 'https://qr-art-studio.vaultsemplice.com/' },
     { id: 'pdf', name: 'Vault PDF Studio', url: 'https://pdf-studio.vaultsemplice.com/' },
     { id: 'lab', name: 'Vault File Lab', url: 'https://file-lab.vaultsemplice.com/' },
+    { id: 'repair', name: 'Vault Repair Lab', url: 'https://repair-lab.vaultsemplice.com/' },
     { id: 'trailsense', name: 'TrailSense', url: 'https://trailsense.vaultsemplice.com/' },
     { id: 'ir', name: 'IR Remote TV', url: 'https://ir-remote-tv.vaultsemplice.com/' },
     { id: 'repoboss', name: 'RepoBoss', url: 'https://repoboss.vaultsemplice.com/' },
